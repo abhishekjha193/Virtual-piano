@@ -1,0 +1,116 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+}
+
+main {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+
+    video {
+        pointer-events: none;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -1;
+        filter: blur(1px) brightness(0.5); 
+    }
+
+    .head {
+        margin-top: 90px;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: sans-serif;
+    }
+
+    .play {
+        margin-top: 70px;
+        height: 400px;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .piano {
+            border-radius: 15px;
+            height: 100%;
+            width: 55%;
+            background-color: rgb(55, 55, 55);
+            box-shadow: 12px 12px 28px rgba(252, 249, 249, 0.1);
+
+            .white-keys {
+                margin-top: 50px;
+                display: flex;
+                justify-content: center;
+
+                .key-white {
+                    width: 100px;
+                    height: 300px;
+                    background: #fff;
+                    border: 2px solid #000;
+                    cursor: pointer;
+                    position: relative;
+                    transition: all 0.1s ease;
+
+                    &:hover {
+                        background: #e9e9e9;
+                    }
+
+                    &:active {
+                        transform: translateY(3px);
+                        background: #dcdcdc;
+                    }
+                }
+            }
+
+            .black-keys {
+                position: absolute;
+                top: 211px;
+                left: 440px;
+                z-index: 9;
+                display: flex;
+                pointer-events: none;
+
+                .key-black {
+                    pointer-events: auto;
+                    width: 70px;
+                    height: 190px;
+                    background: #000;
+                    border-radius: 0 0 5px 5px;
+                    margin-left: 40px;
+                    cursor: pointer;
+                    position: relative;
+                    z-index: 10;
+                    transition: all 0.1s ease;
+
+                    &:hover {
+                        background: #222;
+                    }
+
+                    &:active {
+                        transform: translateY(3px);
+                        background: #333;
+                    }
+                }
+
+                .gap {
+                    width: 70px;
+                }
+            }
+        }
+    }
+    
+}
